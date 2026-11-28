@@ -10,7 +10,6 @@ interface ArrowLinkProps {
   className?: string;
 }
 
-/** White call-to-action link with an arrow that nudges right on hover. */
 export function ArrowLink({ href, children, size = "md", className = "" }: ArrowLinkProps) {
   return (
     <Link

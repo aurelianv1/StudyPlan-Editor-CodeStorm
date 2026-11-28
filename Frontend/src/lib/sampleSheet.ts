@@ -1,6 +1,5 @@
 import type { Section } from "./types";
 
-/** Example sheet shown in the AI editor until a real document is loaded. */
 export const SAMPLE_SECTIONS: Section[] = [
   {
     id: "1",

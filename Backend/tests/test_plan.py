@@ -9,9 +9,6 @@ def conflict_types(conflicts):
     return [conflict.type for conflict in conflicts]
 
 
-# --- plan parser -----------------------------------------------------------
-
-
 def test_single_discipline_plan():
     plan = extract_plan_data(study_plan(credits="6", evaluation="Colocviu"))
     assert plan.credits == 6
@@ -24,7 +21,6 @@ def test_competencies_are_split_by_their_code():
         "CP1. Creează softuri.",
         "CP2. Utilizează șabloane de proiectare.",
     ]
-    # the "Competențe transversale" heading itself is not a competency
     assert plan.transversal_competencies == ["CT3. Identifică probleme."]
 
 
@@ -44,9 +40,6 @@ def test_disciplines_are_read_from_the_plan_table():
     ]
 
 
-# --- sheet facts -------------------------------------------------------------
-
-
 def test_facts_are_read_from_label_value_cells():
     sections = extract_sections(
         discipline_sheet(name="Algebră", evaluation="C", credits="4")
@@ -63,9 +56,6 @@ def test_facts_fall_back_to_free_text():
     sections = [Section(id="1", title="Date", content="Colocviu, 3 credite")]
     facts = extract_sheet_facts(sections)
     assert (facts.credits, facts.evaluation_type) == (3, "colocviu")
-
-
-# --- validation --------------------------------------------------------------
 
 
 def test_matching_sheet_has_no_conflicts():

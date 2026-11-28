@@ -142,7 +142,7 @@ async def migrate(
     migrated = []
     for section in compare_sections(old_sections, new_sections):
         if section.status == "missing":
-            continue  # the new template no longer has this section
+            continue
         if section.status == "new":
             section.content = NEW_SECTION_PLACEHOLDER
         migrated.append(section)

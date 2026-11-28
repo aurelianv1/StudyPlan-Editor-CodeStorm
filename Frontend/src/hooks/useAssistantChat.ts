@@ -5,7 +5,6 @@ import { useState } from "react";
 import { errorMessage, streamChat } from "@/lib/api";
 import type { ChatMessage, PlanData } from "@/lib/types";
 
-/** A chat bubble. Greetings and errors are shown but never sent to the model. */
 export interface UiMessage extends ChatMessage {
   kind?: "greeting" | "error";
 }
@@ -17,7 +16,6 @@ const GREETING: UiMessage = {
     "Bună! Sunt asistentul tău academic. Îți pot modifica orice secțiune din fișa de disciplină. Spune-mi ce vrei să schimbi!",
 };
 
-/** How many past messages accompany a question, to keep requests small. */
 const HISTORY_LIMIT = 20;
 
 interface ChatContext {
@@ -32,7 +30,6 @@ export function useAssistantChat() {
   const replaceLast = (message: UiMessage) =>
     setMessages((previous) => [...previous.slice(0, -1), message]);
 
-  /** Send a question; resolves with the full answer, or null if it failed. */
   const send = async (content: string, context: ChatContext): Promise<string | null> => {
     const history: ChatMessage[] = [
       ...messages.filter((message) => !message.kind && message.content),
@@ -41,7 +38,6 @@ export function useAssistantChat() {
       .slice(-HISTORY_LIMIT)
       .map(({ role, content }) => ({ role, content }));
 
-    // The empty assistant bubble renders as a typing indicator.
     setMessages((previous) => [
       ...previous,
       { role: "user", content },

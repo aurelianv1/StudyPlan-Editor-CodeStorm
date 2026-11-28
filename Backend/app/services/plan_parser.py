@@ -22,14 +22,12 @@ from app.services.text import (
     parse_evaluation_type,
 )
 
-# "CP1.", "C.P. 2", "C3" -> professional; "CT1", "C.T. 2" -> transversal.
 _TRANSVERSAL_CODE = re.compile(r"^C\.?\s?T\.?\s?\d+", re.IGNORECASE)
 _PROFESSIONAL_CODE = re.compile(r"^C\.?\s?P?\.?\s?\d+", re.IGNORECASE)
 _EVALUATION_LABEL = re.compile(
     r"(?:tip(?:ul)?|forma)\s+(?:de\s+)?(?:evaluare|verificare)\s*[:=\-|]?\s*([^|\n]+)"
 )
 
-# How many leading rows of a table may hold its column headers.
 _HEADER_ROWS = 3
 
 
@@ -91,7 +89,7 @@ def _disciplines_in(table: Table) -> list[PlanDiscipline]:
         disciplines = []
         for row in rows[header_index + 1 :]:
             if len(row) != len(header):
-                continue  # merged "Semestrul 1" / "Total" rows
+                continue
             name = row[name_col]
             if not name or name.replace(".", "").isdigit():
                 continue

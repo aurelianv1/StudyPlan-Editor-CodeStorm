@@ -8,7 +8,6 @@ interface ScrollSectionProps {
   className?: string;
 }
 
-/** Full-height section of the home page that fades in when scrolled into view. */
 export function ScrollSection({ id, children, className = "" }: ScrollSectionProps) {
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);

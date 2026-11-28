@@ -55,7 +55,6 @@ def discipline_sheet(
         document,
         [
             ["2.1 Denumirea disciplinei", name],
-            # several label/value pairs on one row, as in the official template
             [
                 "2.4 Anul de studiu",
                 "I",
@@ -69,7 +68,6 @@ def discipline_sheet(
         ],
     )
 
-    # this heading is not bold: it must be recognised by its number alone
     document.add_paragraph("3. Timpul total estimat")
     add_table(
         document,

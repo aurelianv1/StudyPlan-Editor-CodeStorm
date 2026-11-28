@@ -114,9 +114,6 @@ def test_export_builds_a_docx_from_sections(client):
     assert extract_sections(response.content)[0].content == "Text"
 
 
-# --- rejected uploads -------------------------------------------------------
-
-
 def test_non_docx_extension_is_rejected(client):
     response = client.post("/parse", files={"fd_doc": ("plan.pdf", b"%PDF-1.4")})
     assert response.status_code == 415
@@ -140,9 +137,6 @@ def test_oversized_upload_is_rejected(make_client):
 def test_empty_upload_is_rejected(client):
     response = client.post("/parse", files={"fd_doc": docx("fd.docx", b"")})
     assert response.status_code == 400
-
-
-# --- demo mode ----------------------------------------------------------------
 
 
 def demo_files():
@@ -170,9 +164,6 @@ def test_demo_mode_serves_the_canned_scenario(make_client):
     }
     assert client.post("/validate", files=files).json()["has_errors"] is True
     assert client.post("/migrate", files=demo_files()).status_code == 200
-
-
-# --- assistant ----------------------------------------------------------------
 
 
 CHAT = {"messages": [{"role": "user", "content": "Salut"}], "document": "## Obiective"}

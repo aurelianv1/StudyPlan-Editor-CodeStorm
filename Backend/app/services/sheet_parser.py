@@ -20,7 +20,6 @@ from app.services.text import CELL_SEPARATOR
 PREAMBLE_TITLE = "Introducere"
 MAX_HEADING_LENGTH = 120
 
-# "7. Bibliografie" but not "7.1 Curs" or "2024. Something".
 _TOP_LEVEL_NUMBER = re.compile(r"^(\d{1,2})\.\s*(?!\d)\S")
 
 

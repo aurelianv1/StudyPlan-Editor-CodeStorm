@@ -4,12 +4,9 @@ import type { Section } from "@/lib/types";
 
 interface DocumentPanelProps {
   sections: Section[];
-  /** Name of the loaded file; the built-in example is shown when null. */
   fileName: string | null;
-  /** Sections just rewritten by the assistant, highlighted for a moment. */
   highlightedIds: string[];
   onChange: (id: string, content: string) => void;
-  /** Rendered above the sections (validation results). */
   children?: ReactNode;
 }
 

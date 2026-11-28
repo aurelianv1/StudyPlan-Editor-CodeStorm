@@ -9,7 +9,6 @@ const NAV_ITEMS = [
   { label: "Support", id: "support" },
 ];
 
-/** Fixed top bar that scrolls to, and highlights, the sections of the home page. */
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");

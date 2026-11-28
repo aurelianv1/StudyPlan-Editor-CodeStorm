@@ -10,7 +10,6 @@ from app.services.text import (
 
 
 def test_normalize_treats_cedilla_and_comma_letters_alike():
-    # "ş"/"ţ" (cedilla) and "ș"/"ț" (comma below) look the same in Word
     assert normalize("Conţinutul  disciplinei") == normalize("conținutul disciplinei")
     assert normalize("FIŞA") == "fisa"
 

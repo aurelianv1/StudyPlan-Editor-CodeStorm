@@ -3,12 +3,10 @@ import { CheckIcon, UploadIcon } from "@/components/layout/icons";
 interface FileCardProps {
   label: string;
   file: File | null;
-  /** Open the file picker. */
   onPick: () => void;
   onRemove: () => void;
 }
 
-/** Card showing which .docx is loaded for one side of the comparison. */
 export function FileCard({ label, file, onPick, onRemove }: FileCardProps) {
   return (
     <div

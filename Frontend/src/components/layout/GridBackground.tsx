@@ -1,4 +1,3 @@
-/** Faint square grid drawn behind a page. */
 export function GridBackground() {
   return (
     <div

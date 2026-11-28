@@ -68,7 +68,6 @@ export default function HelpPage() {
 
   return (
     <main className="min-h-screen bg-[#0a0a0a] text-white font-sans relative overflow-hidden">
-      {/* Background decorations */}
       <div aria-hidden className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage: "radial-gradient(circle, rgba(255,255,255,.02) 1px, transparent 1px)",
@@ -78,7 +77,6 @@ export default function HelpPage() {
         style={{ background: "radial-gradient(ellipse at center, rgba(255,255,255,.03) 0%, transparent 70%)" }} />
 
       <div className="relative mx-auto max-w-2xl px-8 py-20">
-        {/* Page header */}
         <div className="mb-12 text-center">
           <span className="inline-block mb-4 px-3 py-1 text-[10px] font-semibold tracking-[0.2em] uppercase text-white/25 border border-white/10 rounded-full">
             03 — Support
@@ -95,10 +93,8 @@ export default function HelpPage() {
           </p>
         </div>
 
-        {/* Card */}
         <div className="rounded-2xl border border-white/10 bg-white/[.025] backdrop-blur-sm p-8">
           {formState === "sent" ? (
-            /* ── Success state ── */
             <div className="flex flex-col items-center py-8 gap-5 text-center">
               <div className="flex items-center justify-center w-14 h-14 rounded-full bg-white mb-1 animate-pop-in">
                 <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
@@ -120,7 +116,6 @@ export default function HelpPage() {
               </button>
             </div>
           ) : formState === "error" ? (
-            /* ── Error state ── */
             <div className="flex flex-col items-center py-8 gap-5 text-center">
               <div className="flex items-center justify-center w-14 h-14 rounded-full border border-white/20 bg-white/5 mb-1">
                 <svg className="w-6 h-6 text-white/60" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
@@ -142,9 +137,7 @@ export default function HelpPage() {
               </button>
             </div>
           ) : (
-            /* ── Form ── */
             <div className="flex flex-col gap-5">
-              {/* Name */}
               <div className="flex flex-col gap-2">
                 <label htmlFor="name" className="text-xs font-semibold text-white/60 tracking-wide">
                   Your Name
@@ -164,7 +157,6 @@ export default function HelpPage() {
                 {errors.name && <p className="text-[10px] text-red-400/80 mt-0.5">{errors.name}</p>}
               </div>
 
-              {/* Subject */}
               <div className="flex flex-col gap-2">
                 <label htmlFor="subject" className="text-xs font-semibold text-white/60 tracking-wide">
                   Subject / Problem
@@ -184,7 +176,6 @@ export default function HelpPage() {
                 {errors.subject && <p className="text-[10px] text-red-400/80 mt-0.5">{errors.subject}</p>}
               </div>
 
-              {/* Message */}
               <div className="flex flex-col gap-2">
                 <label htmlFor="message" className="text-xs font-semibold text-white/60 tracking-wide">
                   Message
@@ -209,7 +200,6 @@ export default function HelpPage() {
                 </div>
               </div>
 
-              {/* Submit */}
               <div className="flex items-center justify-between pt-4 border-t border-white/10">
                 <p className="text-[10px] text-white/20">Opens your default email client.</p>
                 <button
@@ -243,7 +233,6 @@ export default function HelpPage() {
           )}
         </div>
 
-        {/* Direct email fallback */}
         <p className="text-center text-[10px] text-white/20 mt-8 tracking-wide">
           Or email us directly at{" "}
           <a

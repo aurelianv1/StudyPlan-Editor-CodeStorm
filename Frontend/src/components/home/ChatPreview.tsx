@@ -10,7 +10,6 @@ const MESSAGES = [
   { role: "ai", text: "✓ Applied. Sheet is now compliant with §4.2." },
 ];
 
-/** Static illustration of a conversation with the AI editor. */
 export function ChatPreview() {
   return (
     <WindowFrame title="AI Editing — discipline_sheet.docx">

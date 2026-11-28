@@ -57,7 +57,6 @@ def test_heading_stored_as_a_merged_table_row():
         "1. Date despre program",
         "2. Date despre disciplină",
     ]
-    # the merged heading cell is reported once, not once per spanned column
     assert sections[0].content == "1.1 Facultatea | Matematică și Informatică"
 
 

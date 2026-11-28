@@ -33,21 +33,15 @@ function summarize(plan: PlanData): string {
   return parts.length > 0 ? parts.join(" · ") : "Nu am recunoscut date în acest plan.";
 }
 
-/**
- * Drop zone for the study plan. The plan is parsed by the backend and kept
- * for the other pages; a sheet skeleton can then be generated from it.
- */
 export function UploadZone() {
   const { plan, setPlan, clearPlan } = usePlan();
   const [activity, setActivity] = useState<UploadState>("idle");
   const [name, setName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  // The file itself only lives in memory; after a reload just its data is known.
   const [file, setFile] = useState<File | null>(null);
   const [skeletonBusy, setSkeletonBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // A plan stored earlier shows as uploaded until it is removed.
   const state: UploadState = activity === "idle" && plan ? "success" : activity;
 
   const reset = (event?: MouseEvent) => {
@@ -95,8 +89,6 @@ export function UploadZone() {
 
   return (
     <div
-      // Only a button while it can open the picker; the other states hold
-      // real buttons of their own.
       role={state === "idle" ? "button" : undefined}
       tabIndex={state === "idle" ? 0 : undefined}
       onKeyDown={(event) => event.key === "Enter" && openPicker()}

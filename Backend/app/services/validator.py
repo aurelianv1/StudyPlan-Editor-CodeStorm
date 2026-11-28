@@ -60,8 +60,6 @@ def validate_sheet(sections: list[Section], plan: PlanData) -> list[Conflict]:
 
     plan_credits, plan_evaluation = plan.credits, plan.evaluation_type
     if plan.disciplines:
-        # The plan covers a whole programme: only the row of this discipline
-        # says anything about it, document-wide values would be noise.
         row = _find_discipline(facts.discipline, plan.disciplines)
         plan_credits = row.credits if row else None
         plan_evaluation = row.evaluation_type if row else None

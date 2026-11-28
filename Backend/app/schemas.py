@@ -23,8 +23,6 @@ class SectionDiff(Section):
     """A section of the new template, annotated against the old sheet."""
 
     status: SectionStatus = "unchanged"
-    # What the template itself holds for this section, when it differs from
-    # the content carried over from the old sheet.
     template_content: str | None = None
 
 
@@ -52,9 +50,6 @@ class Conflict(BaseModel):
     type: Literal["evaluation_type", "credits", "competencies", "discipline"]
     severity: Severity
     message: str
-
-
-# --- Request / response bodies -------------------------------------------
 
 
 class SectionsResponse(BaseModel):

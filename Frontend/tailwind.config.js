@@ -1,10 +1,8 @@
-/** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       fontFamily: {
-        // Serif face used by the large page headings.
         display: ["Georgia", "'Times New Roman'", "serif"],
       },
       keyframes: {

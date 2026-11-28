@@ -6,7 +6,6 @@ interface WindowFrameProps {
   className?: string;
 }
 
-/** Mock application window used by the feature previews. */
 export function WindowFrame({ title, children, className = "" }: WindowFrameProps) {
   return (
     <div

@@ -1,8 +1,5 @@
 """System prompt of the AI assistant (in Romanian, like the documents)."""
 
-# The assistant wraps every rewritten section in [[SECTIUNE: ...]] markers. The
-# frontend looks for them to update the document (Frontend/src/lib/sectionEdits.ts).
-
 SYSTEM_PROMPT = """
 Ești un asistent academic specializat în completarea și revizuirea
 Fișelor de Disciplină universitare.

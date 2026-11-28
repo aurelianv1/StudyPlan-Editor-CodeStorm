@@ -31,7 +31,6 @@ export default function AIEditingPage() {
   const fileInput = useRef<HTMLInputElement>(null);
   const highlightTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  /** Run a toolbar action, showing its error (if any) under the header. */
   const run = async (action: () => Promise<void>) => {
     setBusy(true);
     setError(null);
@@ -46,7 +45,7 @@ export default function AIEditingPage() {
 
   const updateSections = (next: Section[]) => {
     setSections(next);
-    setValidation(null); // results describe the previous text
+    setValidation(null);
   };
 
   const loadSheet = (file: File) =>

@@ -38,7 +38,6 @@ function Column({ label, rows, changedClass }: { label: string; rows: Row[]; cha
   );
 }
 
-/** Static illustration of an old sheet next to the new template. */
 export function DiffPreview() {
   return (
     <WindowFrame title="old_sheet.docx → new_template.docx" className="order-first">

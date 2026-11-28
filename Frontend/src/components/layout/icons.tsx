@@ -1,5 +1,3 @@
-// Inline icons shared by several pages. They inherit the text colour.
-
 type IconProps = { className?: string; strokeWidth?: number };
 
 function Icon({

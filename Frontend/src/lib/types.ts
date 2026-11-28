@@ -1,5 +1,3 @@
-// Shapes of the backend's JSON payloads (see Backend/app/schemas.py).
-
 export type SectionStatus = "unchanged" | "modified" | "new" | "missing";
 export type EvaluationType = "examen" | "colocviu" | "verificare";
 

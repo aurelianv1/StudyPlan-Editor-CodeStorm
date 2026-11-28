@@ -5,7 +5,6 @@ const SEVERITY = {
   warning: { icon: "⚠️", style: "border-amber-500/30 bg-amber-500/10 text-amber-200/90" },
 };
 
-/** Conflicts between the sheet being edited and the study plan. */
 export function ValidationPanel({ result }: { result: ValidationResult }) {
   if (result.conflicts.length === 0) {
     return (

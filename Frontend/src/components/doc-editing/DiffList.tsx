@@ -29,7 +29,6 @@ const LEGEND = [
   { swatch: "bg-amber-500/20 border-amber-500/30", label: "Secțiuni modificate" },
 ];
 
-/** Sections of the new template, coloured by how they relate to the old sheet. */
 export function DiffList({ sections }: { sections: SectionDiff[] }) {
   return (
     <>

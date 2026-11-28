@@ -22,7 +22,6 @@ interface DocxInputProps {
   onFile: (file: File) => void;
 }
 
-/** Hidden file input, opened by the toolbar buttons and the file cards. */
 function DocxInput({ ref, label, onFile }: DocxInputProps) {
   return (
     <input
@@ -55,7 +54,6 @@ export default function DocEditingPage() {
   const openPicker = (side: Side) => inputFor(side)?.click();
 
   const selectFile = (side: Side, file: File | null) => {
-    // Clear the input when removing, or picking the same file again fires no event.
     const input = inputFor(side);
     if (!file && input) input.value = "";
     (side === "old" ? setOldFile : setTemplateFile)(file);
@@ -63,7 +61,6 @@ export default function DocEditingPage() {
     setError(null);
   };
 
-  /** Run a backend action on the two files, handling loading and errors. */
   const run = async (action: (oldDoc: File, template: File) => Promise<void>) => {
     if (!oldFile || !templateFile) return;
     setIsLoading(true);

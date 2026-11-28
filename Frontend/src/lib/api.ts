@@ -11,7 +11,6 @@ import type {
 export class ApiError extends Error {
   constructor(
     message: string,
-    /** HTTP status, or 0 when the server could not be reached. */
     public readonly status: number,
   ) {
     super(message);
@@ -19,12 +18,10 @@ export class ApiError extends Error {
   }
 }
 
-/** Human-readable message for anything thrown by the functions below. */
 export function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : "A apărut o eroare necunoscută.";
 }
 
-/** FastAPI reports errors as `{"detail": "..."}` or a list of field errors. */
 export async function readErrorMessage(response: Response): Promise<string> {
   const text = await response.text();
   try {
@@ -34,7 +31,6 @@ export async function readErrorMessage(response: Response): Promise<string> {
       return detail.map((item) => item.msg ?? String(item)).join("; ");
     }
   } catch {
-    // not JSON: fall through to the raw text
   }
   return text || `Serverul a răspuns cu eroarea ${response.status}.`;
 }
@@ -69,18 +65,15 @@ function postJson(path: string, payload: unknown): Promise<Response> {
   });
 }
 
-/** Split a discipline sheet into sections. */
 export async function parseSheet(sheet: File): Promise<Section[]> {
   const response = await postFiles("/parse", { fd_doc: sheet });
   return (await response.json()).sections;
 }
 
-/** Extract credits, evaluation type and competencies from a study plan. */
 export async function parsePlan(plan: File): Promise<PlanData> {
   return (await postFiles("/plan", { plan_doc: plan })).json();
 }
 
-/** Compare an existing sheet with a new template. */
 export async function compareDocuments(
   oldDoc: File,
   newTemplate: File,
@@ -92,24 +85,20 @@ export async function compareDocuments(
   return (await response.json()).sections;
 }
 
-/** Move the content of an existing sheet into a new template (.docx). */
 export async function migrateDocuments(oldDoc: File, newTemplate: File): Promise<Blob> {
   return (
     await postFiles("/migrate", { old_doc: oldDoc, new_template: newTemplate })
   ).blob();
 }
 
-/** Generate a sheet skeleton pre-filled from the study plan (.docx). */
 export async function generateSkeleton(plan: File): Promise<Blob> {
   return (await postFiles("/generate", { plan_doc: plan })).blob();
 }
 
-/** Turn edited sections into a .docx file. */
 export async function exportSections(sections: Section[]): Promise<Blob> {
   return (await postJson("/export", { sections })).blob();
 }
 
-/** Check the sections being edited against the study plan. */
 export async function validateSections(
   sections: Section[],
   planData: PlanData,
@@ -125,10 +114,6 @@ export interface ChatRequest {
   plan_data?: PlanData | null;
 }
 
-/**
- * Ask the assistant and receive its answer as it is generated.
- * Resolves with the complete answer once the stream ends.
- */
 export async function streamChat(
   payload: ChatRequest,
   onText: (text: string) => void,
@@ -157,7 +142,6 @@ export async function streamChat(
   return answer;
 }
 
-/** One event of the chat stream: a piece of the answer, or a failure. */
 function parseEvent(data: string): { text?: string; error?: string } {
   try {
     const { text, error } = JSON.parse(data);
@@ -166,6 +150,6 @@ function parseEvent(data: string): { text?: string; error?: string } {
       error: typeof error === "string" ? error : undefined,
     };
   } catch {
-    return {}; // keep-alive or malformed line
+    return {};
   }
 }
